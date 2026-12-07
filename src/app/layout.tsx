@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 
 import { AuthProvider } from "@/components/providers";
@@ -7,7 +8,6 @@ import { AuthProvider } from "@/components/providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Suspense } from "react";
-import PlausibleProvider from "next-plausible";
 
 import { Toaster } from "@/components/ui/sonner"
 
@@ -51,18 +51,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <PlausibleProvider domain="neofreelance.com" customDomain="https://plausible.codewithadu.de" />
-      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <AuthProvider>
-        <Navbar />
-        <Suspense fallback={<div>Loading...</div>}>
-        {children}
-        </Suspense>
-        <Footer />
+          <Navbar />
+          <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
+          <Footer />
         </AuthProvider>
         <Toaster
           position="top-right"
@@ -70,11 +65,17 @@ export default function RootLayout({
           closeButton
           duration={5000}
           toastOptions={{
-            className: "bg-white text-gray-900 dark:bg-gray-800 dark:text-gray-100",
+            className:
+              "bg-white text-gray-900 dark:bg-gray-800 dark:text-gray-100",
             style: {
               fontFamily: "var(--font-geist-sans)",
             },
           }}
+        />
+        <Script
+          defer
+          data-domain="neofreelance.com"
+          src="https://plausible.codewithadu.de/js/script.js"
         />
       </body>
     </html>
