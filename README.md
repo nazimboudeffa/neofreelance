@@ -1,78 +1,67 @@
-﻿# Job Board SaaS - Next.js & MongoDB
+﻿# neoFreelance
 
-Un tableau d'affichage des offres d'emploi moderne et Ã©volutif, dÃ©veloppÃ© avec **Next.js 16** et **MongoDB**. Ce projet vise Ã  simplifier la mise en relation entre recruteurs et candidats.
+Plateforme de mise en relation entre freelances et recruteurs/clients, développée avec **Next.js 16** et **MongoDB**.
 
-## ðŸŒŸ FonctionnalitÃ©s
+## Fonctionnalités
 
-- Publier des offres d'emploi
-- Gestion des utilisateurs (recruteurs et candidats)
-- Recherche et filtrage des offres d'emploi
-- Interface moderne et responsive
+- Publication d'offres (mission, freelance, CDI/CDD, etc.)
+- Profils publics (compétences, TJM, bio, liens)
+- Recherche et filtrage des offres (titre, type, entreprise, lieu)
+- Tableau de bord (mes offres, mon profil)
+- Authentification sans mot de passe par lien magique (e-mail)
 
----
+## Stack
 
-## ðŸš€ AperÃ§u
+- Next.js 16 (App Router) / React 19 / TypeScript
+- MongoDB + Mongoose
+- NextAuth v5 (Auth.js) + Nodemailer
+- Tailwind CSS + shadcn/ui
 
-![AperÃ§u](public/screenshot-1.png)
-
----
-
-## ðŸ› ï¸ Installation
-
-L'installation peut aussi se faire avec un PaaS comme [DokPloy](https://github.com/Dokploy)
-
-### PrÃ©requis
+## Prérequis
 
 - Node.js >= 20.9
-- Next.js >= 16
-- MongoDB en local ou via un service cloud comme Atlas
+- MongoDB (local ou Atlas)
+- Un serveur SMTP pour l'envoi des liens de connexion
 
-### Ã‰tapes
+## Installation
 
-1. Clonez le dÃ©pÃ´t :
+1. Cloner le dépôt :
 
    ```bash
    git clone https://github.com/nazimboudeffa/neofreelance.git
    cd neofreelance
+   ```
 
-2. Installez les dÃ©pendances :
+2. Installer les dépendances :
 
    ```bash
    npm install
-   
-4. Configurez les variables d'environnement :
+   ```
 
-   CrÃ©ez un fichier .env.local Ã  la racine avec les clÃ©s suivantesâ€¯:
+3. Configurer les variables d'environnement :
+
+   Créez un fichier `.env.local` à la racine :
 
    ```env
-   MONGO_URI=mongodb://localhost:27017/neofreelance
+   MONGODB_URI=mongodb://localhost:27017/neofreelance
    NEXTAUTH_URL=http://localhost:3000
-   NEXTAUTH_SECRET=nextauth_something
+   AUTH_SECRET=super_secret
    EMAIL_SERVER=smtp://<username>:<password>@<smtp-host>:<port>
    EMAIL_FROM=youremail@example.com
+   ```
 
-5. Lancez le serveur de dÃ©veloppement :
+4. Lancer le serveur de développement :
 
    ```bash
    npm run dev
+   ```
 
-7. Ouvrez http://localhost:3000 dans votre navigateur pour accÃ©der Ã  l'application.
-
-## ðŸ¤ Contribuer
-
-Les contributions sont les bienvenuesâ€¯! Voici commentâ€¯:
-
-- Forkez le projet.
-- CrÃ©ez une branche pour votre fonctionnalitÃ©â€¯: git checkout -b feature/ma-fonctionnalite.
-- Soumettez une Pull Request.
-
-## ðŸ“œ Licence
-
-GNU/AFFERO
+5. Ouvrir [http://localhost:3000](http://localhost:3000).
 
 ## Documentation
 
-La documentation technique et produit est disponible dans le dossier [doc/](./doc/README.md) :
+La documentation technique et produit est disponible dans [`doc/`](./doc/README.md) :
+
 - [Architecture](./doc/architecture.md)
 - [Modèle de données](./doc/data-model.md)
 - [API](./doc/api.md)
@@ -81,3 +70,14 @@ La documentation technique et produit est disponible dans le dossier [doc/](./do
 - [Feuille de route](./doc/roadmap.md)
 - [Changelog](./CHANGELOG.md)
 
+## Contribuer
+
+Les contributions sont les bienvenues :
+
+- Forkez le projet.
+- Créez une branche : `git checkout -b feature/ma-fonctionnalite`.
+- Soumettez une Pull Request.
+
+## Licence
+
+GNU AGPL. Voir [LICENSE](./LICENSE).
