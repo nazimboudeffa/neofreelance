@@ -53,14 +53,14 @@ export default function Navbar() {
   ];
 
   const AuthenticatedNavLinks = [
-    { 
-      href: "/u", 
-      label: "Talents",
-    },
     {
       href: "/jobs",
       label: "Opportunities",
-    }
+    },
+    { 
+      href: "/u", 
+      label: "Community",
+    },
   ];
 
   const renderNavLinks = (links: Array<{href: string, label: string}>, onClick?: () => void) => (
