@@ -29,13 +29,13 @@ function Hero () {
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <Link
                 href="/jobs"
-                className={`${buttonVariants({ variant: "outline" })}`}
+                className={`${buttonVariants({ variant: "default" })}`}
               >
                 Find Opportunity
               </Link>
               <Link
                 href="/u"
-                className={`${buttonVariants({ variant: "default" })}`}
+                className={`${buttonVariants({ variant: "outline" })}`}
               >
                 Communiy
               </Link>
