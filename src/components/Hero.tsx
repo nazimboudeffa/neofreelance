@@ -16,18 +16,16 @@ function Hero () {
           </div>
           <div className="text-center">
             <h1 className="text-balance text-xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-              We connect businesses worldwide with top
+              We connect businesses worldwide with 
               {' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-blue-600">
-              professionals {' '}
+              new freelancers {' '}
               </span>
-              and new freelancers
+              and professionals
             </h1>
             <p className="mt-8 text-pretty text-lg font-medium text-gray-700 sm:text-xl/8">
-              neoFreelance connects businesses from around the world with skilled
-              professionals and freelancers. Post your mission, discover global
-              talent, and find the perfect match for your next project, wherever
-              you are.
+              neoFreelance connects businesses from around the world with new freelancers and skilled professionals. Post your mission, discover global
+              talents, and find the perfect match for your next project.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <Link
