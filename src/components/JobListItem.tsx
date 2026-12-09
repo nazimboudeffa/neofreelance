@@ -1,6 +1,7 @@
 import { formatMoney, relativeDate, truncateText } from "@/lib/helpers";
 import { Banknote, Briefcase, Clock, MapPin } from "lucide-react";
 import Job from "@/lib/types/job";
+import WorkModeIcon from "./WorkModeIcon";
 
 interface JobListItemProps {
   job: Job;
@@ -14,6 +15,7 @@ export default function JobListItem({
     company,
     type,
     location,
+    workMode,
     currency,
     salaryMin,
     salaryMax,
@@ -67,6 +69,12 @@ export default function JobListItem({
             {location}
           </span>
         </div>
+        {workMode && (
+          <div className="flex items-center gap-2">
+            <WorkModeIcon workMode={workMode} className="text-primary" />
+            <span>{workMode}</span>
+          </div>
+        )}
       </div>
       {/* Bottom Right Clock */}
       <div className="flex justify-end gap-1">

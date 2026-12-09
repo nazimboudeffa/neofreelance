@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { jobTypes } from "./job-types";
+import { jobWorkModes } from "./job-work-modes";
 
 const requiredString = z.string().min(1, "Required");
 
@@ -22,6 +23,10 @@ export const createJobSchema = z
       z.number().int().min(0, "Max rate must be at least 0").max(999999999, "Number can't be longer than 9 digits")
     ),
     location: requiredString.max(100),
+    workMode: requiredString.refine(
+      (value) => jobWorkModes.includes(value),
+      "Invalid work mode",
+    ),
     skills: z.array(z.string().max(50)).max(3, "You can't add more than 3 skills"),
     urlToApply: z.string().url("Must be a valid URL").optional(),
     percentage: z.preprocess(
@@ -36,6 +41,7 @@ export type CreateJobValues = z.infer<typeof createJobSchema>;
 export const jobFilterSchema = z.object({
   title: z.string().optional(),
   type: z.string().optional(),
+  workMode: z.string().optional(),
 });
 
 export type JobFilterValues = z.infer<typeof jobFilterSchema>;

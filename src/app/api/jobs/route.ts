@@ -38,9 +38,12 @@ export async function POST(request: NextRequest) {
       }
     });
 
-    // If type is empty string or 'Any', remove it from filters to allow any job type
+    // If type or workMode is empty string or 'Any', remove it from filters
     if (mongoFilters.type === '' || mongoFilters.type === 'Any') {
       delete mongoFilters.type;
+    }
+    if (mongoFilters.workMode === '' || mongoFilters.workMode === 'Any') {
+      delete mongoFilters.workMode;
     }
 
     // Rechercher les jobs avec pagination

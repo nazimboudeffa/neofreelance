@@ -2,6 +2,7 @@ import { formatMoney, relativeDate } from "@/lib/helpers";
 import { Banknote, Briefcase, Clock, Globe2, Trash } from "lucide-react";
 import { redirect } from "next/navigation";
 import Job from "@/lib/types/job";
+import WorkModeIcon from "./WorkModeIcon";
 
 interface JobListItemProps {
   job: Job;
@@ -15,6 +16,7 @@ export default function JobListItemPublished({
     company,
     type,
     location,
+    workMode,
     currency,
     salaryMin,
     salaryMax,
@@ -58,6 +60,12 @@ export default function JobListItemPublished({
               <Globe2 size={16} className="shrink-0" />
               {location || "Worldwide"}
             </p>
+            {workMode && (
+              <p className="flex items-center gap-1.5">
+                <WorkModeIcon workMode={workMode} className="shrink-0" />
+                {workMode}
+              </p>
+            )}
             <p className="flex items-center gap-1.5">
               <Briefcase size={16} className="shrink-0" />
               {type}

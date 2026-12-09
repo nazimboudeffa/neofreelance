@@ -6,14 +6,16 @@ import JobFilterSidebar from "@/components/JobFilterSideBar";
 import JobResults from "@/components/JobResults";
 import { JobFilterValues } from "@/lib/validations";
 
-function getTitle({ title, type }: JobFilterValues) {
+function getTitle({ title, type, workMode }: JobFilterValues) {
   let titlePrefix;
   if (title) {
     titlePrefix = `${title}`;
   } else if (type) {
-    titlePrefix = `${type} Remote`;
+    titlePrefix = `${type}`;
+  } else if (workMode) {
+    titlePrefix = `${workMode}`;
   } else {
-    titlePrefix = "All Remote";
+    titlePrefix = "All";
   }
 
   const titleSuffix = " Jobs";
@@ -31,13 +33,15 @@ export default function Jobs() {
   const page = searchParams.get('page');
   const company = searchParams.get('company');
   const location = searchParams.get('location');
+  const workMode = searchParams.get('workMode');
 
   const filterValues = useMemo(() => ({
     title: title ?? undefined,
     type: type ?? undefined,
     company: company ?? undefined,
     location: location ?? undefined,
-  }), [title, type, company, location]);
+    workMode: workMode ?? undefined,
+  }), [title, type, company, location, workMode]);
 
   const [jobs, setJobs] = useState([]);
   const [totalJobs, setTotalJobs] = useState(0);

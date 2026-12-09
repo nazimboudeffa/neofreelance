@@ -4,6 +4,7 @@ import { formatMoney } from "@/lib/helpers";
 import { Banknote, Briefcase, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 import Job from "@/lib/types/job";
+import WorkModeIcon from "./WorkModeIcon";
 import Markdown from "react-markdown";
 
 interface JobPageProps {
@@ -63,6 +64,12 @@ export default function JobPagePublished({
               <MapPin size={16} className="shrink-0" />
               {job?.location ?? "Worldwide"}
             </p>
+            {job?.workMode && (
+              <p className="flex items-center gap-1.5">
+                <WorkModeIcon workMode={job.workMode} className="shrink-0" />
+                {job.workMode}
+              </p>
+            )}
           </div>
         </div>
       </div>

@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { jobTypes } from "@/lib/job-types";
+import { jobWorkModes } from "@/lib/job-work-modes";
 import { jobCurrencies } from "@/lib/job-currencies";
 import LocationInput from "@/components/LocationInput";
 import { X } from "lucide-react";
@@ -273,6 +274,30 @@ export default function EditJobPage() {
                       Clear location
                     </button>
                   )}
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={control}
+              name="workMode"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Work mode</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select a work mode" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {jobWorkModes.map((workMode) => (
+                        <SelectItem key={workMode} value={workMode}>
+                          {workMode}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                   <FormMessage />
                 </FormItem>
               )}

@@ -1,4 +1,5 @@
 import { jobTypes } from "@/lib/job-types";
+import { jobWorkModes } from "@/lib/job-work-modes";
 import { JobFilterValues, jobFilterSchema } from "@/lib/validations";
 import { redirect } from "next/navigation";
 import FormSubmitButton from "./FormSubmitButton";
@@ -20,12 +21,13 @@ const extendedJobFilterSchema = jobFilterSchema.extend({
 
 function filterJobs(formData: FormData) {
   const values = Object.fromEntries(formData.entries());
-  const { title, type, company, location } = extendedJobFilterSchema.parse(values);
+  const { title, type, company, location, workMode } = extendedJobFilterSchema.parse(values);
   const searchParams = new URLSearchParams({
     ...(title && { title: title.trim() }),
     ...(type && { type }),
     ...(company && { company: company.trim() }),
     ...(location && { location: location.trim() }),
+    ...(workMode && { workMode }),
   });
   redirect(`/jobs/?${searchParams.toString()}`);
 }
@@ -68,6 +70,25 @@ export default function JobFilterSidebar({
               placeholder="Search by location"
               defaultValue={defaultValues.location ?? ""}
             />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="workMode">Work mode</Label>
+            <Select
+              name="workMode"
+              defaultValue={defaultValues.workMode ?? ""}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Any work mode" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem key="Any" value="Any">Any</SelectItem>
+                {jobWorkModes.map((workMode) => (
+                  <SelectItem key={workMode} value={workMode}>
+                    {workMode}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
           <div className="flex flex-col gap-2">
             <Label htmlFor="type">Type</Label>

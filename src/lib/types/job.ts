@@ -7,6 +7,7 @@ interface Job {
     company: string;
     type: string;
     location: string;
+    workMode?: "On-site" | "Hybrid" | "Remote";
     currency: 'USD' | 'EUR' | 'DZD'; // Assuming these are the only currencies used
     salaryMin: number;
     salaryMax: number;
