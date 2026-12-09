@@ -19,12 +19,12 @@ function Hero () {
               Find Your Next 
               {' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-blue-600">
-                Full Remote
+              Opportunity
               </span>{' '}
-              Opportunity or Top Freelance Talent
+              or Top Freelance Talent
             </h1>
             <p className="mt-8 text-pretty text-lg font-medium text-gray-700 sm:text-xl/8">
-              neoFreelance connects businesses with skilled freelancers and helps professionals find fulfilling remote jobs. We specialize in opportunities for auto-entrepreneurs, offering a seamless platform for posting missions and discovering talent worldwide.
+              neoFreelance connects businesses with skilled freelancers and helps professionals find fulfilling jobs. We are proud to offer a seamless platform for posting missions and discovering talent worldwide.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <Link
