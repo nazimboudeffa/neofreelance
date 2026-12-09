@@ -5,7 +5,7 @@ import { Input } from "./ui/input";
 import { X } from "lucide-react";
 
 const MAX_SKILLS = 3;
-const MAX_SKILL_LENGTH = 100;
+const MAX_SKILL_LENGTH = 50;
 
 interface SkillsInputProps
   extends Omit<
