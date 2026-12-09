@@ -180,10 +180,10 @@ export default function ProfileForm() {
                 <FormItem>
                   <FormLabel>Skills</FormLabel>
                   <FormControl>
-                    <SkillsInput 
-                      onLocationSelected={field.onChange}
+                    <SkillsInput
+                      value={field.value ?? []}
+                      onChange={field.onChange}
                       ref={field.ref}
-                      knownskills={defaultValues?.skills}
                     />
                   </FormControl>
                   <FormMessage />

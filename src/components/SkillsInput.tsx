@@ -1,98 +1,116 @@
-import { skillsList } from "@/lib/skills-input";
-import { forwardRef, useMemo, useState, useEffect } from "react";
+"use client";
+
+import { forwardRef, useState } from "react";
 import { Input } from "./ui/input";
 import { X } from "lucide-react";
 
-interface LocationInputProps
-  extends React.InputHTMLAttributes<HTMLInputElement> {
-  onLocationSelected: (skills: string[]) => void;
-  knownskills?: string[];
+const MAX_SKILLS = 3;
+const MAX_SKILL_LENGTH = 100;
+
+interface SkillsInputProps
+  extends Omit<
+    React.InputHTMLAttributes<HTMLInputElement>,
+    "value" | "onChange"
+  > {
+  value: string[];
+  onChange: (skills: string[]) => void;
 }
 
-export default forwardRef<HTMLInputElement, LocationInputProps>(
-  function SkillsInput({ onLocationSelected, knownskills = [],...props }, ref) {
-    const [locationSearchInput, setLocationSearchInput] = useState("");
-    const [hasFocus, setHasFocus] = useState(false);
-    const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
+const SkillsInput = forwardRef<HTMLInputElement, SkillsInputProps>(
+  function SkillsInput({ value, onChange, onKeyDown, onBlur, ...props }, ref) {
+    const [input, setInput] = useState("");
+    const isFull = value.length >= MAX_SKILLS;
 
-    useEffect(() => {
-      if (knownskills.length > 0) {
-        setSelectedSkills(knownskills);
+    function addSkills(raw: string) {
+      const candidates = raw
+        .split(",")
+        .map((skill) => skill.trim().replace(/\s+/g, " "))
+        .filter(Boolean)
+        .map((skill) => skill.slice(0, MAX_SKILL_LENGTH));
+
+      if (!candidates.length) {
+        setInput("");
+        return;
       }
-    }, [knownskills]);
 
-    const cities = useMemo(() => {
-      if (!locationSearchInput.trim()) return [];
+      const next = [...value];
 
-      const searchWords = locationSearchInput.split(" ");
+      for (const skill of candidates) {
+        if (next.length >= MAX_SKILLS) break;
 
-      return skillsList
-        .map((city: { value: string; description: string }) => `${city.value}`)
-        .filter(
-          (city: string) =>
-            city.toLowerCase().startsWith(searchWords[0].toLowerCase()) &&
-            searchWords.every((word) =>
-              city.toLowerCase().includes(word.toLowerCase()),
-            ),
-        )
-        .slice(0, 5);
-    }, [locationSearchInput]);
+        const alreadyExists = next.some(
+          (existing) => existing.toLowerCase() === skill.toLowerCase(),
+        );
 
-    const handleSkillSelect = (skill: string) => {
-      if (!selectedSkills.includes(skill)) {
-        const updatedSkills = [...selectedSkills, skill];
-        setSelectedSkills(updatedSkills);
-        onLocationSelected(updatedSkills);
+        if (!alreadyExists) next.push(skill);
       }
-      setLocationSearchInput("");
-    };
 
-    const handleSkillRemove = (skill: string) => {
-      const updatedSkills = selectedSkills.filter((s) => s !== skill);
-      setSelectedSkills(updatedSkills);
-      onLocationSelected(updatedSkills);
-    };
+      if (next.length !== value.length) onChange(next);
+      setInput("");
+    }
+
+    function removeSkill(skill: string) {
+      onChange(value.filter((existing) => existing !== skill));
+    }
 
     return (
-      <div className="relative">
+      <div>
         <Input
-          placeholder="Search for a skill..."
-          type="search"
-          value={locationSearchInput}
-          onChange={(e) => setLocationSearchInput(e.target.value)}
-          onFocus={() => setHasFocus(true)}
-          onBlur={() => setHasFocus(false)}
           {...props}
           ref={ref}
+          value={input}
+          autoComplete="off"
+          maxLength={MAX_SKILL_LENGTH}
+          placeholder={
+            isFull ? "Maximum of 3 skills reached" : "Type a skill and press Enter"
+          }
+          disabled={isFull}
+          onChange={(event) => setInput(event.target.value)}
+          onBlur={(event) => {
+            addSkills(input);
+            onBlur?.(event);
+          }}
+          onKeyDown={(event) => {
+            onKeyDown?.(event);
+
+            if (event.key === "Enter" || event.key === ",") {
+              if (!input.trim() && event.key === "Enter") return;
+
+              event.preventDefault();
+              addSkills(input);
+            } else if (
+              event.key === "Backspace" &&
+              input === "" &&
+              value.length > 0
+            ) {
+              event.preventDefault();
+              onChange(value.slice(0, -1));
+            }
+          }}
         />
-        {locationSearchInput.trim() && hasFocus && (
-          <div className="absolute z-20 w-full divide-y rounded-b-lg border-x border-b bg-background shadow-xl">
-            {!cities.length && <p className="p-3">No results found.</p>}
-            {cities.map((city) => (
-              <button
-                key={city}
-                className="block w-full p-2 text-start"
-                onMouseDown={(e) => {
-                  e.preventDefault();
-                  handleSkillSelect(city);
-                }}
-              >
-                {city}
-              </button>
-            ))}
-          </div>
-        )}
         <div className="mt-2 flex flex-wrap gap-2">
-          {selectedSkills.map((skill) => (
-            <div key={skill} className="flex items-center gap-1 bg-gray-200 p-1 rounded">
+          {value.map((skill) => (
+            <div
+              key={skill}
+              className="flex items-center gap-1 rounded bg-secondary px-2 py-1 text-secondary-foreground"
+            >
               <span>{skill}</span>
-              <button type="button" onClick={() => handleSkillRemove(skill)}>
+              <button
+                type="button"
+                aria-label={`Remove ${skill}`}
+                onClick={() => removeSkill(skill)}
+              >
                 <X size={16} />
               </button>
             </div>
           ))}
         </div>
+        <p className="mt-1 text-xs text-muted-foreground">
+          {value.length}/{MAX_SKILLS} skills
+        </p>
       </div>
     );
   },
 );
+
+export default SkillsInput;

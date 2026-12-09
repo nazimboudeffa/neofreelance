@@ -110,7 +110,8 @@ export default function NewJobForm() {
                   <FormLabel>Skills</FormLabel>
                   <FormControl>
                     <SkillsInput
-                      onLocationSelected={field.onChange}
+                      value={field.value ?? []}
+                      onChange={field.onChange}
                       ref={field.ref}
                     />
                   </FormControl>

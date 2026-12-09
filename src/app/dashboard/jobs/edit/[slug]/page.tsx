@@ -139,9 +139,9 @@ export default function EditJobPage() {
                   <FormLabel>Skills</FormLabel>
                   <FormControl>
                     <SkillsInput
-                      onLocationSelected={field.onChange}
+                      value={field.value ?? []}
+                      onChange={field.onChange}
                       ref={field.ref}
-                      knownskills={defaultValues?.skills}
                     />
                   </FormControl>
                   <FormMessage />
