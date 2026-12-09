@@ -226,22 +226,22 @@ export default function NewJobForm() {
                   <FormLabel>Office location</FormLabel>
                   <FormControl>
                     <LocationInput
-                      onLocationSelected={field.onChange}
+                      value={field.value ?? ""}
+                      onChange={field.onChange}
                       ref={field.ref}
                     />
                   </FormControl>
                   {watch("location") && (
-                    <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setValue("location", "", { shouldValidate: true });
-                        }}
-                      >
-                        <X size={20} />
-                      </button>
-                      <span className="text-sm">{watch("location")}</span>
-                    </div>
+                    <button
+                      type="button"
+                      className="flex items-center gap-1 text-sm text-muted-foreground"
+                      onClick={() => {
+                        setValue("location", "", { shouldValidate: true });
+                      }}
+                    >
+                      <X size={16} />
+                      Clear location
+                    </button>
                   )}
                   <FormMessage />
                 </FormItem>
