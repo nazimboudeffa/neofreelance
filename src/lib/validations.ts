@@ -22,7 +22,7 @@ export const createJobSchema = z
       z.number().int().min(0, "Max rate must be at least 0").max(999999999, "Number can't be longer than 9 digits")
     ),
     location: requiredString.max(100),
-    skills: z.array(z.string().max(100)).max(3, "You can't add more than 3 skills"),
+    skills: z.array(z.string().max(50)).max(3, "You can't add more than 3 skills"),
     urlToApply: z.string().url("Must be a valid URL").optional(),
     percentage: z.preprocess(
       (val) => (val === '' || val === undefined || val === null ? undefined : Number(val)),

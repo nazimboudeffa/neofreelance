@@ -62,7 +62,7 @@ const SkillsInput = forwardRef<HTMLInputElement, SkillsInputProps>(
           autoComplete="off"
           maxLength={MAX_SKILL_LENGTH}
           placeholder={
-            isFull ? "Maximum of 3 skills reached" : "Type a skill and press Enter"
+            isFull ? "Maximum of 3 skills reached" : "Type a skill and press comma to separate"
           }
           disabled={isFull}
           onChange={(event) => setInput(event.target.value)}
