@@ -1,7 +1,9 @@
 'use client'
  
+import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useState, useMemo } from 'react'
+import { buttonVariants } from "@/components/ui/button";
 import JobFilterSidebar from "@/components/JobFilterSideBar";
 import JobResults from "@/components/JobResults";
 import { JobFilterValues } from "@/lib/validations";
@@ -79,9 +81,14 @@ export default function Jobs() {
 
   return (
     <main className="m-auto my-10 max-w-5xl space-y-10 px-3">
-      <div className="space-y-5 text-center">
-        <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl">{getTitle(filterValues)}</h1>
-        <p className="text-muted-foreground">Find your dream mission.</p>
+      <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="space-y-5 text-center sm:text-left">
+          <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl">{getTitle(filterValues)}</h1>
+          <p className="text-muted-foreground">Find your dream mission.</p>
+        </div>
+        <Link href="/jobs/new" className={buttonVariants({ variant: "default" })}>
+          Post a job
+        </Link>
       </div>
       <section className="flex flex-col gap-4 md:flex-row">
         <JobFilterSidebar defaultValues={filterValues} />
