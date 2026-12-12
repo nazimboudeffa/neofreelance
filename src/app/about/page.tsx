@@ -59,7 +59,7 @@ export default function PP() {
                     <MessageSquare className="w-6 h-6 mr-2 text-gray-700" /> Connect With Us
                 </h2>
                 <p>
-                  If you find a bug, please open an issue on <Link href="https://github.com/nazimboudeffa/neofreelance" className="text-blue-500 hover:underline ml-1">GitHub</Link>.
+                  Have you found a technical issue? Contact us at <Link href="https://codewithadu.de" className="text-blue-500 hover:underline ml-1">codewithadu.de</Link>.
                 </p>
             </section>
 
