@@ -27,7 +27,6 @@ neoFreelance est une application web **Next.js 16** (App Router) en **TypeScript
 | Auth | NextAuth / Auth.js | `5.0.0-beta.32`, provider Nodemailer, MongoDB adapter |
 | E-mail | Nodemailer | SMTP via `EMAIL_SERVER` |
 | Validation | Zod + React Hook Form | formulaires côté client ; validation serveur partielle |
-| Markdown | react-markdown | descriptions/bios |
 | Notifications | Sonner | toasts |
 | Analytics | Plausible | script chargé via `next/script` |
 

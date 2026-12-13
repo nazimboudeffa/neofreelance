@@ -35,7 +35,7 @@ La session expose `session.user.id` (voir callback dans `src/lib/auth.ts`).
 | `username` | string | oui | Pseudo public (`/u/[username]`) |
 | `name` | string | oui | Nom affiché |
 | `website` | string | non | Site/lien |
-| `bio` | string | oui | Bio (Markdown côté UI) |
+| `bio` | string | oui | Bio (texte brut, sauts de ligne préservés) |
 | `salary` | number | oui | TJM / taux (nombre) |
 | `skills` | string[] | oui | Compétences (max 3 côté validation formulaire) |
 | `image` | string | non | Nom de fichier avatar |
@@ -62,7 +62,7 @@ Notes :
 | `currency` | enum | non | `EUR` | `USD` / `EUR` / `DZD` |
 | `salaryMin` | number | oui | — | Min |
 | `salaryMax` | number | oui | — | Max |
-| `description` | string | oui | — | Description (Markdown) |
+| `description` | string | oui | — | Description (texte brut, sauts de ligne préservés) |
 | `urlToApply` | string | oui (schéma) | — | Lien de candidature/contact |
 | `percentage` | number | non | `0` | % (0-100) |
 | `status` | enum | non | `draft` | `open` / `closed` / `draft` |

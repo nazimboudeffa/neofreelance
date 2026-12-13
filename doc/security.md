@@ -29,7 +29,7 @@ Points d'attention :
 - Vérification de session dans les routes dashboard/actions de mutation.
 - Pseudos réservés : liste `src/lib/reserved-usernames.ts`, contrôle client + API check-username + API sauvegarde profil (`/api/profile`, `/api/dashboard/profile`).
 - Unicité username vérifiée côté serveur avant upsert profil (conflit 409).
-- `react-markdown` utilisé sans rendu HTML brut (pas de `rehype-raw`).
+- Contenus utilisateurs (descriptions de jobs, bios) rendus en texte brut, sans HTML interprété.
 - Secrets via variables d'environnement (`.env*` ignorés).
 - `.env.template` sans secret réel.
 
