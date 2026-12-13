@@ -65,7 +65,7 @@ export default function JobPage({
             </div>
             <div className="flex flex-col md:flex-row md:items-center gap-2 mt-2">
               <span className="inline-block text-lg font-semibold text-green-700 bg-green-50 px-3 py-1 rounded-md">
-                {formatMoney(profile?.salary ?? 0)} <span className="text-xs text-green-600">/day</span>
+                {formatMoney(profile?.salary ?? 0, "USD")} <span className="text-xs text-green-600">/day</span>
               </span>
             </div>
           </div>

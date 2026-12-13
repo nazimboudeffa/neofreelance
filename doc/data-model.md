@@ -36,7 +36,7 @@ La session expose `session.user.id` (voir callback dans `src/lib/auth.ts`).
 | `name` | string | oui | Nom affiché |
 | `website` | string | non | Site/lien |
 | `bio` | string | oui | Bio (texte brut, sauts de ligne préservés) |
-| `salary` | number | oui | TJM / taux (nombre) |
+| `salary` | number | oui | TJM / taux journalier (affiché en USD) |
 | `skills` | string[] | oui | Compétences (max 3 côté validation formulaire) |
 | `image` | string | non | Nom de fichier avatar |
 | `createdAt`/`updatedAt` | Date | auto | timestamps |

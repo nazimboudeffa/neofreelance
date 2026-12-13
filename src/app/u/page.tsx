@@ -59,7 +59,7 @@ export default function ProfilesListPage() {
                     className="mx-auto mb-4 h-24 w-24 rounded-full object-cover"        
                 />
                 <h1 className="text-xl font-semibold text-slate-800">{truncateText(profile?.name, 10)}</h1>
-                <h2 className="font-semibold text-slate-500">{formatMoney(profile?.salary ?? 0)}</h2>
+                <h2 className="font-semibold text-slate-500">{formatMoney(profile?.salary ?? 0, "USD")}</h2>
                 <p className="inline-block">
                         {profile?.skills.map((skill: string) => (
                         <span
