@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { filterJobs } from "@/app/jobs/actions";
 import { jobTypes } from "@/lib/job-types";
 import { JobFilterValues } from "@/lib/validations";
@@ -23,11 +24,22 @@ interface JobFilterSidebarProps {
 export default function JobFilterSidebar({
   defaultValues,
 }: Readonly<JobFilterSidebarProps>) {
+  // Re-keying the form resets uncontrolled inputs and the LocationInput state
+  // whenever the active filters change (e.g. after "Clear filters").
+  return (
+    <JobFilterForm
+      key={JSON.stringify(defaultValues)}
+      defaultValues={defaultValues}
+    />
+  );
+}
+
+function JobFilterForm({ defaultValues }: Readonly<JobFilterSidebarProps>) {
   const [location, setLocation] = useState(defaultValues.location ?? "");
 
   return (
     <aside className="md:sticky md:top-0 h-fit rounded-lg border bg-background p-4 md:w-[260px] w-full mb-4 md:mb-0">
-      <form action={filterJobs} key={JSON.stringify(defaultValues)}>
+      <form action={filterJobs}>
         <div className="space-y-4">
           <div className="flex flex-col gap-2">
             <Label htmlFor="title">Title</Label>
@@ -77,6 +89,12 @@ export default function JobFilterSidebar({
             />
           </div>
           <FormSubmitButton className="w-full">Filter jobs</FormSubmitButton>
+          <Link
+            href="/jobs"
+            className="block text-center text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+          >
+            Clear filters
+          </Link>
         </div>
       </form>
     </aside>
