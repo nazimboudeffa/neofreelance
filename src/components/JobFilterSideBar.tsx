@@ -1,34 +1,20 @@
+"use client";
+
+import { useState } from "react";
+import { filterJobs } from "@/app/jobs/actions";
 import { jobTypes } from "@/lib/job-types";
-import { JobFilterValues, jobFilterSchema } from "@/lib/validations";
-import { redirect } from "next/navigation";
+import { JobFilterValues } from "@/lib/validations";
 import FormSubmitButton from "./FormSubmitButton";
+import LocationInput from "./LocationInput";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
-import {   
+import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue, 
+  SelectValue,
 } from "./ui/select";
-
-// Extend the schema to support company and location
-const extendedJobFilterSchema = jobFilterSchema.extend({
-  company: jobFilterSchema.shape.title.optional(),
-  location: jobFilterSchema.shape.title.optional(),
-});
-
-function filterJobs(formData: FormData) {
-  const values = Object.fromEntries(formData.entries());
-  const { title, type, company, location } = extendedJobFilterSchema.parse(values);
-  const searchParams = new URLSearchParams({
-    ...(title && { title: title.trim() }),
-    ...(type && { type }),
-    ...(company && { company: company.trim() }),
-    ...(location && { location: location.trim() }),
-  });
-  redirect(`/jobs/?${searchParams.toString()}`);
-}
 
 interface JobFilterSidebarProps {
   defaultValues: JobFilterValues & { company?: string; location?: string };
@@ -37,6 +23,7 @@ interface JobFilterSidebarProps {
 export default function JobFilterSidebar({
   defaultValues,
 }: Readonly<JobFilterSidebarProps>) {
+  const [location, setLocation] = useState(defaultValues.location ?? "");
 
   return (
     <aside className="md:sticky md:top-0 h-fit rounded-lg border bg-background p-4 md:w-[260px] w-full mb-4 md:mb-0">
@@ -61,15 +48,6 @@ export default function JobFilterSidebar({
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="location">Location</Label>
-            <Input
-              id="location"
-              name="location"
-              placeholder="Search by location"
-              defaultValue={defaultValues.location ?? ""}
-            />
-          </div>
-          <div className="flex flex-col gap-2">
             <Label htmlFor="type">Type</Label>
             <Select
               name="type"
@@ -87,6 +65,16 @@ export default function JobFilterSidebar({
                 ))}
               </SelectContent>
             </Select>
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="location">Location</Label>
+            <LocationInput
+              id="location"
+              name="location"
+              placeholder="Search for a city..."
+              value={location}
+              onChange={setLocation}
+            />
           </div>
           <FormSubmitButton className="w-full">Filter jobs</FormSubmitButton>
         </div>
