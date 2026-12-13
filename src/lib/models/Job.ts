@@ -31,10 +31,6 @@ const jobSchema = new Schema(
             type: String,
             required: true,
         },
-        workMode: {
-            type: String,
-            enum: ["On-site", "Hybrid", "Remote"],
-        },
         currency: {
             type: String,
             enum: ["USD", "EUR", "DZD"],

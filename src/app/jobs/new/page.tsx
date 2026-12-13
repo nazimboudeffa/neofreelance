@@ -20,7 +20,6 @@ import {
   } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { jobTypes } from "@/lib/job-types";
-import { jobWorkModes } from "@/lib/job-work-modes";
 import { jobStatus } from "@/lib/job-status";
 import { jobCurrencies } from "@/lib/job-currencies";
 import { CreateJobValues, createJobSchema } from "@/lib/validations";
@@ -78,7 +77,7 @@ export default function NewJobForm() {
   return (
     <main className="m-auto my-10 max-w-4xl space-y-10">
       <div className="space-y-5 text-center">
-        <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl">Post a job and find your next professional</h1>
+        <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl">Find your Full Remote developer</h1>
         <p className="text-muted-foreground">
           Get your job posting seen by thousands of job seekers.
         </p>
@@ -245,30 +244,6 @@ export default function NewJobForm() {
                       Clear location
                     </button>
                   )}
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={control}
-              name="workMode"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Work mode</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select a work mode" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {jobWorkModes.map((workMode) => (
-                        <SelectItem key={workMode} value={workMode}>
-                          {workMode}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
                   <FormMessage />
                 </FormItem>
               )}

@@ -33,7 +33,6 @@ export async function GET() {
                 company: job.company,
                 type: job.type,
                 location: job.location,
-                workMode: job.workMode,
                 salaryMin: job.salaryMin,
                 salaryMax: job.salaryMax,
                 createdAt: job.createdAt,
