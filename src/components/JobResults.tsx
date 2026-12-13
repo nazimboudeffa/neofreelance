@@ -5,15 +5,14 @@ import Link from "next/link";
 import JobListItem from "./JobListItem";
 import Job from "@/lib/types/job";
 
-const jobsPerPage = 5;
+const jobsPerPage = 10;
+
+type JobFilters = JobFilterValues & { company?: string; location?: string };
 
 interface JobResultsProps {
   jobs: Job[];
   totalJobs: number;
-  filterValues: {
-    title?: string;
-    type?: string;
-  };
+  filterValues: JobFilters;
   page: number;
 }
 
@@ -32,7 +31,7 @@ export default function JobResults({
         </Link>
       ))}
       {jobs?.length === 0 && (
-        <p className="m-auto text-center">
+        <p className="m-auto py-10 text-center text-muted-foreground">
           No jobs found. Try adjusting your search filters.
         </p>
       )}
@@ -50,18 +49,20 @@ export default function JobResults({
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
-  filterValues: JobFilterValues;
+  filterValues: JobFilters;
 }
 
 function Pagination({
   currentPage,
   totalPages,
-  filterValues: { title, type },
+  filterValues: { title, type, company, location },
 }: Readonly<PaginationProps>) {
   function generatePageLink(page: number) {
     const searchParams = new URLSearchParams({
       ...(title && { title }),
       ...(type && { type }),
+      ...(company && { company }),
+      ...(location && { location }),
       page: page.toString(),
     });
 
@@ -69,24 +70,24 @@ function Pagination({
   }
 
   return (
-    <div className="flex justify-between">
+    <div className="flex items-center justify-between pt-2">
       <Link
         href={generatePageLink(currentPage - 1)}
         className={cn(
-          "flex items-center gap-2 font-semibold",
+          "flex items-center gap-2 text-sm font-semibold",
           currentPage <= 1 && "invisible",
         )}
       >
         <ArrowLeft size={16} />
         Previous page
       </Link>
-      <span className="font-semibold">
+      <span className="text-sm font-semibold">
         Page {currentPage} of {totalPages}
       </span>
       <Link
         href={generatePageLink(currentPage + 1)}
         className={cn(
-          "flex items-center gap-2 font-semibold",
+          "flex items-center gap-2 text-sm font-semibold",
           currentPage >= totalPages && "invisible",
         )}
       >

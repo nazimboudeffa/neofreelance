@@ -9,7 +9,7 @@ export default async function Page({
     const slug = (await params).slug;    
 
     return (
-    <main className="m-auto my-10 flex max-w-5xl flex-col items-center gap-5 px-3 md:flex-row md:items-start">
+    <main className="m-auto my-10 w-full max-w-5xl px-3">
         <JobPage slug={slug} />
     </main>
     );
