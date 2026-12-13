@@ -25,10 +25,10 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: "neoFreelance",
-  description: "neoFreelance, a platform connecting talented freelancers with business providers. Post jobs, find freelance, and collaborate on projetcs.",
+  description: "neoFreelance is the SaaS dedicated to Full Remote work. Post missions, hire skilled freelancers worldwide, and find remote opportunities for independent professionals.",
   openGraph: {
     title: "neoFreelance",
-    description: "Connecting talents with opportunities.",
+    description: "The Full Remote SaaS for businesses and freelancers.",
     url: "https://neofreelance.com",
     siteName: "neoFreelance",
     images: [
