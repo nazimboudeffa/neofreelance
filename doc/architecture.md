@@ -11,7 +11,7 @@ neoFreelance est une application web **Next.js 16** (App Router) en **TypeScript
 
 - Les **pages** (principalement client) consomment des **Route Handlers** (`/api/*`) pour les lectures/écritures.
 - Les **Server Actions** gèrent la création et la modification d'offres (`jobs`).
-- **NextAuth v5 (Auth.js)** gère l'authentification sans mot de passe par lien magique (Nodemailer) avec adaptateur MongoDB.
+- **NextAuth v5 (Auth.js)** gère l'authentification sans mot de passe par lien magique (Nodemailer) ou via Google OAuth, avec adaptateur MongoDB.
 - **Mongoose** est utilisé pour les modèles applicatifs (`Job`, `Profile`) ; le driver MongoDB natif est utilisé par l'adaptateur Auth.js.
 
 ## 2. Stack
@@ -24,7 +24,7 @@ neoFreelance est une application web **Next.js 16** (App Router) en **TypeScript
 | Styles | Tailwind CSS | `3.4.x` + `tailwindcss-animate` |
 | UI kit | shadcn/ui (Radix) | composants dans `src/components/ui` |
 | BDD | MongoDB | `mongodb` + `mongoose` |
-| Auth | NextAuth / Auth.js | `5.0.0-beta.32`, provider Nodemailer, MongoDB adapter |
+| Auth | NextAuth / Auth.js | `5.0.0-beta.32`, providers Nodemailer + Google, MongoDB adapter |
 | E-mail | Nodemailer | SMTP via `EMAIL_SERVER` |
 | Validation | Zod + React Hook Form | formulaires côté client ; validation serveur partielle |
 | Notifications | Sonner | toasts |
@@ -63,8 +63,8 @@ proxy.ts                           # export { auth as proxy } (Next.js 16)
 ## 4. Flux principaux
 
 ### Authentification
-1. L'utilisateur saisit son e-mail sur `/auth/sign-in`.
-2. NextAuth/Nodemailer envoie un lien magique.
+1. L'utilisateur se connecte via Google ou saisit son e-mail sur `/auth/sign-in`.
+2. NextAuth (Google OAuth ou Nodemailer) authentifie l'utilisateur.
 3. Le callback Auth.js crée/trouve l'utilisateur (adapter MongoDB) et pose la session cookie.
 4. `proxy.ts` expose `auth` comme proxy Next.js 16 (le contrôle d'accès reste aussi vérifié dans les routes/actions sensibles).
 

@@ -10,6 +10,7 @@
 - npm
 - MongoDB (local/Atlas)
 - SMTP pour les liens magiques
+- Identifiants OAuth Google (`AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`)
 
 ## 2. Installation
 
@@ -25,6 +26,8 @@ Créer `.env.local` :
 MONGODB_URI=mongodb://localhost:27017/neofreelance
 NEXTAUTH_URL=http://localhost:3000
 AUTH_SECRET=super_secret
+AUTH_GOOGLE_ID=
+AUTH_GOOGLE_SECRET=
 EMAIL_SERVER=smtp://<username>:<password>@<smtp-host>:<port>
 EMAIL_FROM=youremail@example.com
 ```

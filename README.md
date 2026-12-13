@@ -8,13 +8,13 @@ Plateforme de mise en relation entre freelances et recruteurs/clients, développ
 - Profils publics (compétences, TJM, bio, liens)
 - Recherche et filtrage des offres (titre, type, entreprise, lieu)
 - Tableau de bord (mes offres, mon profil)
-- Authentification sans mot de passe par lien magique (e-mail)
+- Authentification sans mot de passe par lien magique (e-mail) ou via Google
 
 ## Stack
 
 - Next.js 16 (App Router) / React 19 / TypeScript
 - MongoDB + Mongoose
-- NextAuth v5 (Auth.js) + Nodemailer
+- NextAuth v5 (Auth.js) + Nodemailer + Google OAuth
 - Tailwind CSS + shadcn/ui
 
 ## Prérequis
@@ -22,6 +22,7 @@ Plateforme de mise en relation entre freelances et recruteurs/clients, développ
 - Node.js >= 20.9
 - MongoDB (local ou Atlas)
 - Un serveur SMTP pour l'envoi des liens de connexion
+- Des identifiants OAuth Google (client ID + secret) pour la connexion Google
 
 ## Installation
 
@@ -46,6 +47,8 @@ Plateforme de mise en relation entre freelances et recruteurs/clients, développ
    MONGODB_URI=mongodb://localhost:27017/neofreelance
    NEXTAUTH_URL=http://localhost:3000
    AUTH_SECRET=super_secret
+   AUTH_GOOGLE_ID=
+   AUTH_GOOGLE_SECRET=
    EMAIL_SERVER=smtp://<username>:<password>@<smtp-host>:<port>
    EMAIL_FROM=youremail@example.com
    ```

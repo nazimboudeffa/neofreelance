@@ -6,7 +6,7 @@
 
 ## 1. Authentification
 
-- Authentification sans mot de passe par lien magique e-mail (NextAuth v5 + Nodemailer + MongoDB adapter).
+- Authentification sans mot de passe par lien magique e-mail ou via Google OAuth (NextAuth v5 + Nodemailer + MongoDB adapter).
 - Session cookie gérée par Auth.js.
 - `proxy.ts` exporte `auth` comme proxy Next.js 16 ; les routes/actions sensibles vérifient aussi la session explicitement.
 
